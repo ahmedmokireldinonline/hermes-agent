@@ -17,6 +17,18 @@ Hermes Agent is a self-hosted multi-agent AI platform. It routes each task to a 
 
 > This MVP must not be exposed directly to the public internet without a reverse proxy, TLS, authentication, rate limiting, SSRF hardening, and stronger sandbox isolation.
 
+## Interface design
+
+The interface proposal in [docs/UI_PROPOSAL.md](docs/UI_PROPOSAL.md) shows the screens Hermes should have as this roadmap lands: an operations console for runs, agents, workflows, tools, approvals and cost, in English and in Arabic with a fully mirrored right to left layout.
+
+![Overview](docs/ui/01-overview-en.png)
+
+![Run timeline](docs/ui/03-run-timeline-en.png)
+
+![Overview in Arabic](docs/ui/09-overview-ar.png)
+
+The workflow canvas in that proposal is the open-source React Flow editor a build would use, and the tools screen keeps code execution visibly blocked with its reason until a real sandbox exists. Those screens are a design proposal, not the current build: the dashboard that ships today is the lightweight one served at `/dashboard/`.
+
 ## Components
 
 - FastAPI: `POST /tasks`, `GET /tasks/{id}`, `GET /health`
@@ -283,3 +295,56 @@ QUEUE_MODE=inline
 ```
 
 Use a managed PostgreSQL and Redis provider for persistent Workflows, Schedules, and Crawlee queues. Vercel's `/tmp` SQLite fallback is only a smoke-test fallback and is not durable or shared between serverless instances. The long-running `scheduler` and `crawler` services must continue to run through Docker/VM or a worker platform.
+
+## Who builds and runs Hermes
+
+Hermes Agent is designed and built by **Ahmed El Sayed** ([@ahmedmokireldin](https://github.com/ahmedmokireldinonline)), who also owns the project, the interface system and the deployment work around it. The same team installs, configures and runs Hermes for companies: it is self-hosted software, so the value is in the installation and the policy, not in a sign-up page.
+
+An installation covers:
+
+- Hardware sizing and the right model profile for it: `lite` on one machine, `balanced` on a medium GPU server, `quality` across several.
+- Docker Compose deployment with PostgreSQL, Redis, the scheduler and the crawler, behind a reverse proxy with TLS and API keys.
+- Domain allowlists for the browser and scraper, SSRF policy, and webhook endpoints left empty until each one is reviewed.
+- An approval policy for writes, so a workflow can read and report on its own but never send, pay or delete without a person saying yes.
+- Backups, log retention, cost caps per workspace and per run, and the audit trail kept where the company needs it.
+- Arabic and English output, with the interface mirrored for Arabic readers.
+- Handover training for the team that will run it, and a written runbook.
+
+Contact for installation work: WhatsApp [+201012025650](https://wa.me/201012025650) or [Ahmedmokireldin.online@gmail.com](mailto:Ahmedmokireldin.online@gmail.com).
+
+## For organisations
+
+Hermes is one engine, and what changes by sector is the workflow, the model profile and the approval policy. What follows is what each kind of organisation gets from it.
+
+### Enterprises
+
+- Everything runs inside the company network. Prompts, documents, traces and results stay on hardware the company controls, with open-weight models through Ollama and no data leaving for a third-party API unless the company chooses a hosted model.
+- Every run leaves an audit trail: which role ran, which model, which tool, with what arguments, at what cost. `GET /metrics` and `/audit-events` already expose this, and the proposed run timeline is built around reading it.
+- Cost is a first-class control: per-run caps, per-workspace caps, and a measured cost per run instead of a monthly surprise.
+- Writes are gated. Sending email, changing a record, running code: each one is a permission a person grants and can revoke.
+- Roadmap for enterprise deployment: RBAC, encrypted secrets at rest, SSO, per-team domain allowlists and a stronger sandbox than a subprocess.
+
+### Companies and SMEs
+
+- One installation on a single machine replaces a pile of scripts: scheduled price and competitor checks, report generation, document extraction, and posting results to email, Telegram or WhatsApp.
+- Workflows are saved as JSON and rerun on a schedule, so routine work runs without anyone remembering it.
+- The team sees what each automation costs, which matters when the alternative is a per-seat SaaS bill that grows with headcount.
+- Arabic and English in the same install, which most automation tools treat as an afterthought.
+
+### Educational institutions
+
+- Assistive content work in Arabic and English: lesson material, question banks, revision sheets, translation and formatting, with the model profile chosen for the hardware the school already has.
+- Document handling for the paperwork a school runs on: extracting fields from forms and lists, then producing a clean spreadsheet or report.
+- Student data stays on the institution's own machine. Nothing is sent to an outside model provider unless the institution picks one.
+- Cost caps per class, per department or per term, so an experiment cannot turn into an unbudgeted bill.
+- The approval gate keeps a person in the loop for anything that goes out under the institution's name.
+
+### Shipping and logistics companies
+
+- Arabic and English documents in the same pipeline: bills of lading, customs paperwork, delivery notes and invoices read as documents, with the fields extracted and the result checked by a person before it is filed.
+- Scheduled sweeps of public carrier tracking pages and partner portals where the company is authorised to read them, with exceptions surfaced instead of a full list to scroll.
+- Exceptions routed to the right place: a delayed shipment becomes a message on WhatsApp, Telegram or email, with the reference number and the reason attached.
+- Every sweep is audited. When a customer asks what happened and when, the trail answers with a timestamp and the step that produced it.
+- Installed on the company's own server, because shipping data is commercially sensitive and usually cannot leave the building.
+
+Hermes does not bypass CAPTCHAs, logins, robots policies or site security, and it should be used only on systems and data the company is authorised to automate. Carrier integrations belong on official APIs where the carrier offers one.
