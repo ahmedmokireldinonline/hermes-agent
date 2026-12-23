@@ -17,15 +17,31 @@ Hermes Agent is a self-hosted multi-agent AI platform. It routes each task to a 
 
 > This MVP must not be exposed directly to the public internet without a reverse proxy, TLS, authentication, rate limiting, SSRF hardening, and stronger sandbox isolation.
 
+## Watch it
+
+[![The Hermes agent console in motion](docs/ui/00-console-en.png)](docs/media/hermes-console-en.mp4)
+
+**English, 2:26:** [play](docs/media/hermes-console-en.mp4) · **Arabic, 2:22:** [play](docs/media/hermes-console-ar.mp4) · [working prototype](https://ahmedmokireldinonline.github.io/hermes-agent/prototype/) · [showcase page](https://ahmedmokireldinonline.github.io/hermes-agent/showcase/)
+
+Both cuts are recorded from the live prototype with narration: the problem, three examples of work it takes off a team, what it saves, the four sectors, and installation in person. Scene table and scripts: [docs/VIDEO.md](docs/VIDEO.md).
+
 ## Interface design
 
 The interface proposal in [docs/UI_PROPOSAL.md](docs/UI_PROPOSAL.md) shows the screens Hermes should have as this roadmap lands: an operations console for runs, agents, workflows, tools, approvals and cost, in English and in Arabic with a fully mirrored right to left layout.
 
-![Overview](docs/ui/01-overview-en.png)
+| Screen | English | Arabic |
+|---|---|---|
+| Agent console (current) | [view](docs/ui/00-console-en.png) | [view](docs/ui/00-console-ar.png) |
+| Overview | [view](docs/ui/01-overview-en.png) | [view](docs/ui/09-overview-ar.png) |
+| New task | [view](docs/ui/02-new-task-en.png) | — |
+| Run timeline | [view](docs/ui/03-run-timeline-en.png) | [view](docs/ui/10-run-timeline-ar.png) |
+| Agents and routing | [view](docs/ui/04-agents-routing-en.png) | — |
+| Workflows | [view](docs/ui/05-workflows-en.png) | — |
+| Tools and approvals | [view](docs/ui/06-tools-approvals-en.png) | — |
+| Models and cost | [view](docs/ui/07-models-cost-en.png) | — |
+| Settings | [view](docs/ui/08-settings-en.png) | — |
 
-![Run timeline](docs/ui/03-run-timeline-en.png)
-
-![Overview in Arabic](docs/ui/09-overview-ar.png)
+![The agent console](docs/ui/00-console-en.png)
 
 The workflow canvas in that proposal is the open-source React Flow editor a build would use, and the tools screen keeps code execution visibly blocked with its reason until a real sandbox exists. Those screens are a design proposal, not the current build: the dashboard that ships today is the lightweight one served at `/dashboard/`.
 
