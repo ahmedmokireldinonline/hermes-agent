@@ -29,6 +29,15 @@ The interface proposal in [docs/UI_PROPOSAL.md](docs/UI_PROPOSAL.md) shows the s
 
 The workflow canvas in that proposal is the open-source React Flow editor a build would use, and the tools screen keeps code execution visibly blocked with its reason until a real sandbox exists. Those screens are a design proposal, not the current build: the dashboard that ships today is the lightweight one served at `/dashboard/`.
 
+## Agent console: prototype, showcase and demo
+
+The console design is not only screens. A working prototype of it runs in the browser:
+
+- **Prototype:** <https://ahmedmokireldinonline.github.io/hermes-agent/prototype/> — four agents at once, each with its own browser, its own steps and its own cost; approvals as a switch; instant stop per agent and for all; a daily spend ceiling; English and Arabic with a full right-to-left layout. Mock data, no backend, nothing is sent.
+- **Showcase page:** <https://ahmedmokireldinonline.github.io/hermes-agent/showcase/> — the one-page, bilingual summary of what Hermes does and what it offers to enterprises, companies, educational institutions and shipping companies.
+- **Demo video (26 seconds):** [hermes-console-demo.mp4](https://github.com/ahmedmokireldinonline/hermes-agent/releases/download/console-demo-v1/hermes-console-demo.mp4) — recorded from the live prototype: agents launched together, a write stopping at the approval gate, approvals switched off for the private build, the Arabic layout, and take-over of an agent's browser.
+- **Specification:** [docs/SPEC.md](docs/SPEC.md) — written from the prototype, with anything not yet built marked as planned.
+
 ## Components
 
 - FastAPI: `POST /tasks`, `GET /tasks/{id}`, `GET /health`
