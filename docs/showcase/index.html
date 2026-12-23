@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hermes Agent — agents that run real work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#050B16; --navy2:#08101F; --card:#0C1728; --line:rgba(255,255,255,.10);
+    --ink:#E8EDF7; --muted:#9AA7BE; --dim:#5F6D85;
+    --red:#E5484D; --gold:#FFB224; --teal:#12A594; --jade:#30A46C;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--navy);color:var(--ink);
+    font-family:"Readex Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;z-index:20;background:rgba(5,11,22,.86);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;gap:12px;height:60px}
+  .mark{width:30px;height:30px;border-radius:8px;background:var(--red);display:grid;place-items:center;
+    font-weight:600;font-size:13px;color:#fff}
+  .brand{font-weight:600;font-size:15px}
+  .brand span{display:block;font-size:9.5px;letter-spacing:1.4px;color:var(--dim);text-transform:uppercase;font-weight:400}
+  .spacer{margin-inline-start:auto}
+  .lang{border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--muted);
+    font:inherit;font-size:12px;padding:6px 10px;cursor:pointer}
+  .cta{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;border:0;border-radius:9px;
+    padding:10px 16px;font:inherit;font-size:13px;font-weight:500;text-decoration:none}
+  .cta.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+  h1{font-size:clamp(28px,5vw,46px);line-height:1.15;margin:0 0 14px;font-weight:600;letter-spacing:-.5px}
+  h2{font-size:clamp(19px,2.6vw,24px);margin:0 0 10px;font-weight:600}
+  p{color:var(--muted);line-height:1.75;font-size:15px;margin:0 0 14px}
+  section{padding:52px 0;border-top:1px solid var(--line)}
+  .hero{padding:64px 0 48px;border:0}
+  .hero p{font-size:16.5px;max-width:640px}
+  .kicker{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .card h3{margin:10px 0 6px;font-size:14.5px;font-weight:600}
+  .card p{font-size:13px;margin:0;line-height:1.7}
+  .dot{width:9px;height:9px;border-radius:50%}
+  .shot{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);margin-top:18px}
+  .shot img{display:block;width:100%;height:auto}
+  .shot .cap{display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:11.5px;color:var(--dim);
+    border-top:1px solid var(--line)}
+  .offer{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:22px}
+  .offer .card{border-top:2px solid var(--line)}
+  .offer .card.e{border-top-color:var(--teal)}
+  .offer .card.c{border-top-color:var(--gold)}
+  .offer .card.s{border-top-color:var(--red)}
+  .offer .card.l{border-top-color:var(--jade)}
+  .offer ul{margin:10px 0 0;padding-inline-start:16px;color:var(--muted);font-size:13px;line-height:1.8}
+  .contact{background:var(--navy2);border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:8px}
+  .contact a{color:var(--teal);text-decoration:none}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);font-size:12px}
+  .note{font-size:12px;color:var(--dim);margin-top:10px}
+  .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:10.5px;color:var(--muted)}
+  .num{direction:ltr;unicode-bidi:isolate}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="mark">H</div>
+    <div class="brand">Hermes Agent<span data-en="installed by Ahmed El Sayed" data-ar="تنصيب: أحمد السيد">installed by Ahmed El Sayed</span></div>
+    <div class="spacer"></div>
+    <button class="lang" id="lang">عربي</button>
+    <a class="cta" href="../prototype/" data-en="See it running" data-ar="شوفه شغال">See it running</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker" data-en="self-hosted · runs on your machine" data-ar="بيتشغّل عندك · مش سيرفس">self-hosted · runs on your machine</div>
+    <h1 data-en="Agents that run real work, with a trace of every step and what it cost."
+        data-ar="وكلاء ينفذوا شغل حقيقي، وكل خطوة مسجلة بتكلفتها.">Agents that run real work, with a trace of every step and what it cost.</h1>
+    <p data-en="Hermes Agent is a self-hosted system where several agents work at the same time, each in its own browser, on the sites and accounts you give it. It reads, extracts, compares and files. When it needs to write, it can ask you first. Every step it takes is recorded with the model that ran it and the money it spent."
+       data-ar="Hermes Agent نظام بيتشغّل عندك، فيه كذا وكيل شغالين في نفس الوقت، كل واحد ليه متصفحه وحساباته. يقرأ ويستخرج ويقارن ويحفظ. ولما يحتاج يكتب، يقدر يستأذنك الأول. وكل خطوة بتتسجل بالموديل اللي نفّذها وتكلفتها.">Hermes Agent is a self-hosted system where several agents work at the same time, each in its own browser, on the sites and accounts you give it. It reads, extracts, compares and files. When it needs to write, it can ask you first. Every step it takes is recorded with the model that ran it and the money it spent.</p>
+    <div class="row">
+      <a class="cta" href="../prototype/" data-en="Open the working prototype" data-ar="افتح النموذج التجريبي">Open the working prototype</a>
+      <a class="cta ghost" href="#contact" data-en="Talk to Ahmed" data-ar="كلّم أحمد">Talk to Ahmed</a>
+    </div>
+    <p class="note" data-en="The prototype is a working demo with mock data. It is not the shipped product, and nothing in it sends anything."
+       data-ar="النموذج التجريبي شغال ببيانات وهمية، ومش المنتج النهائي، ومفيش فيه أي إرسال حقيقي.">The prototype is a working demo with mock data. It is not the shipped product, and nothing in it sends anything.</p>
+  </section>
+
+  <section>
+    <h2 data-en="What it actually does" data-ar="بيعمل إيه بالظبط">What it actually does</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="dot" style="background:var(--teal)"></div>
+        <h3 data-en="Several agents at once" data-ar="كذا وكيل في نفس الوقت">Several agents at once</h3>
+        <p data-en="A fleet, not a queue. Each agent carries its own task, its own steps, its own state and its own cost, and one agent waiting does not stop the rest."
+           data-ar="أسطول مش طابور. كل وكيل ليه مهمته وخطواته وحالته وتكلفته، ووكيل مستني مش بيوقف الباقي.">A fleet, not a queue. Each agent carries its own task, its own steps, its own state and its own cost, and one agent waiting does not stop the rest.</p>
+      </div>
+      <div class="card">
+        <div class="dot" style="background:var(--gold)"></div>
+        <h3 data-en="Its own browser, its own account" data-ar="متصفحه وحساباته">Its own browser, its own account</h3>
+        <p data-en="Every agent drives a separate browser profile with its own extension and its own tabs, so two agents can work in two accounts of the same site. You can take over any of them while it runs."
+           data-ar="كل وكيل بيدير بروفايل متصفح منفصل بإكستنشن وتابات خاصة بيه، فوكيلين يقدروا يشتغلوا على حسابين في نفس الموقع. وتقدر تاخد التحكم في أي واحد منهم وهو شغال.">Every agent drives a separate browser profile with its own extension and its own tabs, so two agents can work in two accounts of the same site. You can take over any of them while it runs.</p>
+      </div>
+      <div class="card">
+        <div class="dot" style="background:var(--red)"></div>
+        <h3 data-en="A trace and a price for every step" data-ar="كل خطوة لها سجل وسعر">A trace and a price for every step</h3>
+        <p data-en="Which role ran, which model, how many tokens, how long, which tool with which arguments, and the exact error when a step fails. The day's spend is on screen against the ceiling you set."
+           data-ar="مين نفّذ، وأنهي موديل، وكام توكن، وكام ثانية، وأنهي أداة وبأي باراميترز، ونص الخطأ بالحرف لو خطوة فشلت. وصرف اليوم ظاهر قصاد السقف اللي انت محدده.">Which role ran, which model, how many tokens, how long, which tool with which arguments, and the exact error when a step fails. The day's spend is on screen against the ceiling you set.</p>
+      </div>
+      <div class="card">
+        <div class="dot" style="background:var(--jade)"></div>
+        <h3 data-en="Stop it instantly" data-ar="توقفه في لحظة">Stop it instantly</h3>
+        <p data-en="Stop one agent or stop all of them, in one action, at any moment. That control is always on, whatever else is configured."
+           data-ar="توقف وكيل واحد أو الكل، بضغطة، في أي لحظة. التحكم ده شغال دايماً مهما كانت الإعدادات.">Stop one agent or stop all of them, in one action, at any moment. That control is always on, whatever else is configured.</p>
+      </div>
+    </div>
+    <div class="shot">
+      <img src="img/console-en.png" alt="Hermes Agent console, English" />
+      <div class="cap"><span class="pill">EN</span><span data-en="Four agents running at the same time, each with its own browser, steps and cost" data-ar="أربعة وكلاء شغالين في نفس الوقت، كل واحد بمتصفحه وخطواته وتكلفته">Four agents running at the same time, each with its own browser, steps and cost</span></div>
+    </div>
+    <div class="shot">
+      <img src="img/console-ar.png" alt="Hermes Agent console, Arabic" />
+      <div class="cap"><span class="pill">ع</span><span data-en="The same console in Arabic, fully mirrored, with numbers and model names kept left to right" data-ar="نفس الكونسول بالعربي، مقلوب بالكامل، والأرقام وأسماء الموديلات بتفضل من الشمال لليمين">The same console in Arabic, fully mirrored, with numbers and model names kept left to right</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-en="What it can do for an organisation" data-ar="بيعمل إيه للمؤسسة">What it can do for an organisation</h2>
+    <p data-en="One system, configured for the work in front of it. Installation is done in person, on the organisation's own machines."
+       data-ar="نظام واحد، بيتهيّأ حسب الشغل اللي قدامه. والتنصيب بيتم بنفسه على أجهزة المؤسسة.">One system, configured for the work in front of it. Installation is done in person, on the organisation's own machines.</p>
+    <div class="offer">
+      <div class="card e">
+        <h3 data-en="Enterprises" data-ar="المؤسسات الكبيرة">Enterprises</h3>
+        <ul>
+          <li data-en="Runs inside the network; documents, prompts and results stay on your hardware" data-ar="بيشتغل جوه الشبكة؛ المستندات والنتائج بتفضل على أجهزتك">Runs inside the network; documents, prompts and results stay on your hardware</li>
+          <li data-en="An audit trail per run, with the model and the cost of every step" data-ar="سجل تدقيق لكل تشغيل، بالموديل وتكلفة كل خطوة">An audit trail per run, with the model and the cost of every step</li>
+          <li data-en="Spend ceilings per day and per workspace" data-ar="سقف صرف يومي ولكل مساحة عمل">Spend ceilings per day and per workspace</li>
+          <li data-en="Writes gated behind an approval you control" data-ar="الكتابة مقفولة ورا موافقة انت بتتحكم فيها">Writes gated behind an approval you control</li>
+        </ul>
+      </div>
+      <div class="card c">
+        <h3 data-en="Companies and SMEs" data-ar="الشركات والمتاجر">Companies and SMEs</h3>
+        <ul>
+          <li data-en="Scheduled price and competitor sweeps that report back on their own" data-ar="متابعة أسعار ومنافسين مجدولة بترجعلك لوحدها">Scheduled price and competitor sweeps that report back on their own</li>
+          <li data-en="Invoice, report and document work handled end to end" data-ar="شغل الفواتير والتقارير والمستندات من أوله لآخره">Invoice, report and document work handled end to end</li>
+          <li data-en="Results delivered to email, Telegram or WhatsApp" data-ar="النتائج بتوصل على الإيميل أو تليجرام أو واتساب">Results delivered to email, Telegram or WhatsApp</li>
+          <li data-en="Arabic and English in the same install" data-ar="عربي وإنجليزي في نفس النظام">Arabic and English in the same install</li>
+        </ul>
+      </div>
+      <div class="card s">
+        <h3 data-en="Educational institutions" data-ar="المؤسسات التعليمية">Educational institutions</h3>
+        <ul>
+          <li data-en="Arabic and English material, question banks and revision sheets" data-ar="مواد عربي وإنجليزي وبنوك أسئلة وملخصات">Arabic and English material, question banks and revision sheets</li>
+          <li data-en="Forms, lists and paperwork turned into clean spreadsheets" data-ar="النماذج والكشوف بتتحول لجداول نظيفة">Forms, lists and paperwork turned into clean spreadsheets</li>
+          <li data-en="Student data stays on the institution's machine" data-ar="بيانات الطلبة بتفضل على جهاز المؤسسة">Student data stays on the institution's machine</li>
+          <li data-en="Cost caps per department or per term" data-ar="سقف تكلفة لكل قسم أو لكل ترم">Cost caps per department or per term</li>
+        </ul>
+      </div>
+      <div class="card l">
+        <h3 data-en="Shipping and logistics" data-ar="الشحن واللوجستيات">Shipping and logistics</h3>
+        <ul>
+          <li data-en="Arabic and English documents in one pipeline: bills of lading, customs papers, delivery notes" data-ar="مستندات عربي وإنجليزي في مسار واحد: بوالص شحن وأوراق جمارك وإذون تسليم">Arabic and English documents in one pipeline: bills of lading, customs papers, delivery notes</li>
+          <li data-en="Scheduled sweeps of tracking pages and partner portals you are authorised to read" data-ar="متابعة مجدولة لصفحات التتبع وبوابات الشركاء المصرح لك بيها">Scheduled sweeps of tracking pages and partner portals you are authorised to read</li>
+          <li data-en="Exceptions sent with the reference number and the reason attached" data-ar="الاستثناءات بتوصل برقم الشحنة والسبب">Exceptions sent with the reference number and the reason attached</li>
+          <li data-en="Installed on your own server, because shipment data cannot leave the building" data-ar="بيتنصب على سيرفرك، لأن بيانات الشحن ما تخرجش بره">Installed on your own server, because shipment data cannot leave the building</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 data-en="Talk to the person who installs it" data-ar="كلّم اللي بينصّبه">Talk to the person who installs it</h2>
+    <div class="contact">
+      <p style="color:var(--ink);font-size:15px;margin-bottom:6px" data-en="Ahmed El Sayed — design and installation" data-ar="أحمد السيد — التصميم والتنصيب">Ahmed El Sayed — design and installation</p>
+      <p data-en="Hermes Agent is installed by hand, on your machines, configured around your work. Write or call and we will look at what it should do first."
+         data-ar="Hermes Agent بيتنصب بالإيد على أجهزتك، ومبيتهيّأش حسب شغلك. اكتب أو كلّم وهنشوف الأول هو المفروض يعمل إيه.">Hermes Agent is installed by hand, on your machines, configured around your work. Write or call and we will look at what it should do first.</p>
+      <p style="margin:0">
+        <a href="https://wa.me/201012025650" dir="ltr">WhatsApp +20 101 202 5650</a><br />
+        <a href="mailto:Ahmedmokireldin.online@gmail.com" dir="ltr">Ahmedmokireldin.online@gmail.com</a>
+      </p>
+    </div>
+    <p class="note" data-en="No sign-up, no download, no licence keys. It is installed in person." data-ar="مفيش تسجيل، مفيش تحميل، مفيش مفاتيح. التنصيب بيتم بنفسه.">No sign-up, no download, no licence keys. It is installed in person.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-en="Hermes Agent · self-hosted multi-agent platform · designed and installed by Ahmed El Sayed" data-ar="Hermes Agent · منصة وكلاء بتتشغّل عندك · تصميم وتنصيب أحمد السيد">Hermes Agent · self-hosted multi-agent platform · designed and installed by Ahmed El Sayed</span>
+  </div>
+</footer>
+
+<script>
+  const btn = document.getElementById('lang');
+  const setLang = (lang) => {
+    const ar = lang === 'ar';
+    document.documentElement.lang = ar ? 'ar' : 'en';
+    document.documentElement.dir = ar ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-en]').forEach((el) => {
+      const v = el.getAttribute(ar ? 'data-ar' : 'data-en');
+      if (v) el.textContent = v;
+    });
+    btn.textContent = ar ? 'English' : 'عربي';
+    try { localStorage.setItem('hermes-lang', lang) } catch (e) {}
+  };
+  btn.addEventListener('click', () => setLang(document.documentElement.lang === 'ar' ? 'en' : 'ar'));
+  try { const saved = localStorage.getItem('hermes-lang'); if (saved) setLang(saved) } catch (e) {}
+</script>
+</body>
+</html>
