@@ -1,0 +1,26 @@
+name: fetch-media
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the presenter cuts from the release
+        run: |
+          mkdir -p docs/media
+          curl -fL -o docs/media/hermes-console-en.mp4 "https://github.com/ahmedmokireldinonline/hermes-agent/releases/download/presenter-demo-v1/hermes-console-en.mp4"
+          curl -fL -o docs/media/hermes-console-ar.mp4 "https://github.com/ahmedmokireldinonline/hermes-agent/releases/download/presenter-demo-v1/hermes-console-ar.mp4"
+          ls -la docs/media
+      - name: Commit the media into the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/media
+          git commit -m "Add presenter cuts for inline playback on Pages" || exit 0
+          git push
