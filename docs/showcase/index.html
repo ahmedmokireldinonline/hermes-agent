@@ -119,10 +119,10 @@
       </div>
     </div>
     <div class="shot" style="margin-top:22px">
-      <video controls preload="metadata" playsinline style="display:block;width:100%;height:auto;background:#050B16"
+      <video id="demo" controls preload="metadata" playsinline style="display:block;width:100%;height:auto;background:#050B16"
              poster="img/console-en.png"
-             src="https://github.com/ahmedmokireldinonline/hermes-agent/releases/download/console-demo-v1/hermes-console-demo.mp4"></video>
-      <div class="cap"><span class="pill">26s</span><span data-en="The console in motion: agents launched together, an approval gate, approvals off, Arabic, take-over" data-ar="الكونسول وهو شغال: وكلاء بيتطلقوا مع بعض، بوابة موافقة، الموافقات مقفولة، عربي، وخد التحكم">The console in motion: agents launched together, an approval gate, approvals off, Arabic, take-over</span></div>
+             src="https://github.com/ahmedmokireldinonline/hermes-agent/releases/download/presenter-demo-v1/hermes-console-en.mp4"></video>
+      <div class="cap"><span class="pill" data-en="2:26 EN / 2:22 AR" data-ar="2:26 إنجليزي / 2:22 عربي">2:26 EN / 2:22 AR</span><span data-en="The presenter cut: the problem, what Hermes is, three examples running live, what it saves, the four sectors, installation" data-ar="النسخة بصوت: المشكلة، وإيه هو Hermes، وتلات أمثلة شغالة، وبيوفّر إيه، والقطاعات الأربعة، والتنصيب">The console in motion: agents launched together, an approval gate, approvals off, Arabic, take-over</span></div>
     </div>
     <div class="shot">
       <img src="img/console-en.png" alt="Hermes Agent console, English" />
@@ -209,6 +209,16 @@
       const v = el.getAttribute(ar ? 'data-ar' : 'data-en');
       if (v) el.textContent = v;
     });
+    const demo = document.getElementById('demo');
+    if (demo) {
+      const base = 'https://github.com/ahmedmokireldinonline/hermes-agent/releases/download/presenter-demo-v1/hermes-console-';
+      const want = base + (ar ? 'ar' : 'en') + '.mp4';
+      if (demo.getAttribute('src') !== want) {
+        demo.setAttribute('src', want);
+        demo.setAttribute('poster', ar ? 'img/console-ar.png' : 'img/console-en.png');
+        demo.load();
+      }
+    }
     btn.textContent = ar ? 'English' : 'عربي';
     try { localStorage.setItem('hermes-lang', lang) } catch (e) {}
   };
