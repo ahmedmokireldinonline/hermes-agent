@@ -88,6 +88,11 @@
     </div>
     <p class="note" data-en="The prototype is a working demo with mock data. It is not the shipped product, and nothing in it sends anything."
        data-ar="النموذج التجريبي شغال ببيانات وهمية، ومش المنتج النهائي، ومفيش فيه أي إرسال حقيقي.">The prototype is a working demo with mock data. It is not the shipped product, and nothing in it sends anything.</p>
+    <div class="shot" style="margin-top:26px">
+      <video id="demo" controls preload="metadata" playsinline poster="../ui/00-console-en.png"
+             src="../media/hermes-console-en.mp4"></video>
+      <div class="cap"><span class="pill" data-en="2:26 EN / 2:22 AR" data-ar="2:26 إنجليزي / 2:22 عربي">2:26 EN / 2:22 AR</span><span data-en="The console in motion, with narration: the problem, three examples running live, what it saves, the four sectors, installation" data-ar="الكونسول وهو شغال، بصوت: المشكلة، وتلات أمثلة شغالة، وبيوفّر إيه، والقطاعات الأربعة، والتنصيب">The console in motion, with narration</span></div>
+    </div>
   </section>
 
   <section>
@@ -118,20 +123,13 @@
            data-ar="توقف وكيل واحد أو الكل، بضغطة، في أي لحظة. التحكم ده شغال دايماً مهما كانت الإعدادات.">Stop one agent or stop all of them, in one action, at any moment. That control is always on, whatever else is configured.</p>
       </div>
     </div>
-    <div class="shot" style="margin-top:22px">
-      <video id="demo" controls preload="metadata" playsinline style="display:block;width:100%;height:auto;background:#050B16"
-             poster="img/console-en.png"
-             src="https://github.com/ahmedmokireldinonline/hermes-agent/releases/download/presenter-demo-v1/hermes-console-en.mp4"></video>
-      <div class="cap"><span class="pill" data-en="2:26 EN / 2:22 AR" data-ar="2:26 إنجليزي / 2:22 عربي">2:26 EN / 2:22 AR</span><span data-en="The presenter cut: the problem, what Hermes is, three examples running live, what it saves, the four sectors, installation" data-ar="النسخة بصوت: المشكلة، وإيه هو Hermes، وتلات أمثلة شغالة، وبيوفّر إيه، والقطاعات الأربعة، والتنصيب">The console in motion: agents launched together, an approval gate, approvals off, Arabic, take-over</span></div>
-    </div>
-    <div class="shot">
-      <img src="img/console-en.png" alt="Hermes Agent console, English" />
-      <div class="cap"><span class="pill">EN</span><span data-en="Four agents running at the same time, each with its own browser, steps and cost" data-ar="أربعة وكلاء شغالين في نفس الوقت، كل واحد بمتصفحه وخطواته وتكلفته">Four agents running at the same time, each with its own browser, steps and cost</span></div>
-    </div>
-    <div class="shot">
-      <img src="img/console-ar.png" alt="Hermes Agent console, Arabic" />
-      <div class="cap"><span class="pill">ع</span><span data-en="The same console in Arabic, fully mirrored, with numbers and model names kept left to right" data-ar="نفس الكونسول بالعربي، مقلوب بالكامل، والأرقام وأسماء الموديلات بتفضل من الشمال لليمين">The same console in Arabic, fully mirrored, with numbers and model names kept left to right</span></div>
-    </div>
+  </section>
+
+  <section>
+    <h2 data-en="Every screen" data-ar="كل الشاشات">Every screen</h2>
+    <p data-en="The ten screens in English, plus the Arabic versions that exist, mirrored right to left." data-ar="العشر شاشات بالإنجليزي، ومعاها النسخ العربية اللي موجودة، مقلوبة من اليمين للشمال.">The ten screens in English, plus the Arabic versions that exist, mirrored right to left.</p>
+    <div id="gallery" class="grid" style="margin-top:22px"></div>
+    <p class="note" data-en="Tap any screen to open it full size." data-ar="دوس على أي شاشة تفتحها بالحجم الكامل.">Tap any screen to open it full size.</p>
   </section>
 
   <section>
@@ -211,19 +209,59 @@
     });
     const demo = document.getElementById('demo');
     if (demo) {
-      const base = 'https://github.com/ahmedmokireldinonline/hermes-agent/releases/download/presenter-demo-v1/hermes-console-';
-      const want = base + (ar ? 'ar' : 'en') + '.mp4';
+      const want = '../media/hermes-console-' + (ar ? 'ar' : 'en') + '.mp4';
       if (demo.getAttribute('src') !== want) {
         demo.setAttribute('src', want);
-        demo.setAttribute('poster', ar ? 'img/console-ar.png' : 'img/console-en.png');
+        demo.setAttribute('poster', ar ? '../ui/00-console-ar.png' : '../ui/00-console-en.png');
         demo.load();
       }
     }
+    buildGallery(ar ? 'ar' : 'en');
     btn.textContent = ar ? 'English' : 'عربي';
     try { localStorage.setItem('hermes-lang', lang) } catch (e) {}
   };
+  const SCREENS = [
+    { f: '00-console', en: 'Agent console', ar: 'كونسول الوكلاء', l: 'en' },
+    { f: '01-overview', en: 'Overview', ar: 'نظرة عامة', l: 'en' },
+    { f: '02-new-task', en: 'New task', ar: 'مهمة جديدة', l: 'en' },
+    { f: '03-run-timeline', en: 'Run timeline', ar: 'خط زمني للتشغيل', l: 'en' },
+    { f: '04-agents-routing', en: 'Agents and routing', ar: 'الوكلاء والتوجيه', l: 'en' },
+    { f: '05-workflows', en: 'Workflows', ar: 'سير العمل', l: 'en' },
+    { f: '06-tools-approvals', en: 'Tools and approvals', ar: 'الأدوات والموافقات', l: 'en' },
+    { f: '07-models-cost', en: 'Models and cost', ar: 'النماذج والتكلفة', l: 'en' },
+    { f: '08-settings', en: 'Settings', ar: 'الإعدادات', l: 'en' },
+    { f: '00-console', en: 'Agent console (Arabic)', ar: 'كونسول الوكلاء (عربي)', l: 'ar' },
+    { f: '09-overview', en: 'Overview (Arabic)', ar: 'نظرة عامة (عربي)', l: 'ar' },
+    { f: '10-run-timeline', en: 'Run timeline (Arabic)', ar: 'خط زمني (عربي)', l: 'ar' },
+  ];
+  const gallery = document.getElementById('gallery');
+  const buildGallery = (lang) => {
+    const ar = lang === 'ar';
+    const items = SCREENS.slice().sort((a, b) => (ar ? (a.l === 'ar' ? -1 : 1) - (b.l === 'ar' ? -1 : 1) : (a.l === 'en' ? -1 : 1) - (b.l === 'en' ? -1 : 1)));
+    gallery.innerHTML = items.map((it) => {
+      const src = '../ui/' + it.f + '-' + it.l + '.png';
+      const label = ar ? it.ar : it.en;
+      return '<figure style="margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)">' +
+        '<img src="' + src + '" alt="' + label + '" loading="lazy" style="display:block;width:100%;height:auto;cursor:zoom-in" data-full="' + src + '" />' +
+        '<figcaption style="padding:8px 12px;font-size:11.5px;color:var(--dim);border-top:1px solid var(--line)">' + label + '</figcaption></figure>';
+    }).join('');
+  };
+  const lightbox = document.createElement('div');
+  lightbox.style.cssText = 'position:fixed;inset:0;z-index:99;display:none;background:rgba(2,6,15,.94);padding:16px;overflow:auto';
+  lightbox.innerHTML = '<img style="display:block;margin:auto;max-width:100%;height:auto;border-radius:8px" />';
+  document.body.appendChild(lightbox);
+  lightbox.addEventListener('click', () => { lightbox.style.display = 'none'; });
+  gallery.addEventListener('click', (e) => {
+    const t = e.target;
+    if (t && t.dataset && t.dataset.full) {
+      lightbox.querySelector('img').src = t.dataset.full;
+      lightbox.style.display = 'block';
+    }
+  });
+  buildGallery(document.documentElement.lang);
+
   btn.addEventListener('click', () => setLang(document.documentElement.lang === 'ar' ? 'en' : 'ar'));
-  try { const saved = localStorage.getItem('hermes-lang'); if (saved) setLang(saved) } catch (e) {}
+  try { const saved = localStorage.getItem('hermes-lang'); if (saved) setLang(saved); else buildGallery('en') } catch (e) {}
 </script>
 </body>
 </html>
