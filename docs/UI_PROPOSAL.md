@@ -2,13 +2,17 @@
 
 **Status:** design proposal. This folder holds rendered screens, not application code. Nothing here changes the running product. The working dashboard that ships today is served by FastAPI at `/dashboard/`.
 
+> **Read this first.** The design has moved on from the single-run screens below. The current direction is the agent console in [`docs/SPEC.md`](SPEC.md) and the working prototype at <https://ahmedmokireldinonline.github.io/hermes-agent/prototype/>: several agents running in parallel, each with its own browser profile and extension, approvals as a switch the owner controls (off in the private build), no step cap and no blocked tools by default, and one daily spend ceiling that is always on. Where screens 1-10 below show a hard 6-step cap, a locked tool or a single run at a time, the console supersedes them. The two console stills at the top of `docs/ui/` (`00-console-en.png`, `00-console-ar.png`) show the current look.
+
 **Design and interface:** Ahmed El Sayed ([@ahmedmokireldin](https://github.com/ahmedmokireldinonline))
 
 The screens in `docs/ui/` are the interface Hermes should have when the roadmap in [README](../README.md#delivery-roadmap) lands. Each one answers a finding from `docs/PROJECT_REVIEW_AND_IMPROVEMENTS.md`, so the design is tied to real work rather than to taste.
 
 | # | Screen | File | Review items it answers |
 |---|---|---|---|
-| 1 | Overview | `ui/01-overview-en.png` | 11, 12, 19 |
+| 0 | Agent console (current) | `ui/00-console-en.png` | the console direction in `docs/SPEC.md` |
+| 0 | Agent console, Arabic (current) | `ui/00-console-ar.png` | RTL and Arabic-first |
+| 1 | Overview (earlier pass) | `ui/01-overview-en.png` | 11, 12, 19 |
 | 2 | New task | `ui/02-new-task-en.png` | 9, 18, 20 |
 | 3 | Run timeline | `ui/03-run-timeline-en.png` | 22, 18 |
 | 4 | Agents and routing | `ui/04-agents-routing-en.png` | 20 |
